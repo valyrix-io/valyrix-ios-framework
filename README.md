@@ -7,7 +7,7 @@
 [![SPM Compatible](https://img.shields.io/badge/SPM-compatible-F7931A.svg?style=flat-square)](https://swift.org/package-manager/)
 [![iOS 14.0+](https://img.shields.io/badge/iOS-14.0%2B-0F172A.svg?style=flat-square)](https://developer.apple.com/ios/)
 [![Swift 5.9+](https://img.shields.io/badge/Swift-5.9%2B-F05138.svg?style=flat-square)](https://swift.org)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-22C55E.svg?style=flat-square)](https://github.com/valyrix-io/valyrix-ios-framework/releases)
+[![Release](https://img.shields.io/badge/Release-v1.1.0-22C55E.svg?style=flat-square)](https://docs.valyrix.io/sdks/ios)
 
 <br/>
 
@@ -28,7 +28,7 @@ Valyrix is an ultra high-performance, real-time product analytics, crash reporti
 2. Navigate to **File** > **Add Package Dependencies...**
 3. Enter the repository URL in the search field:
    ```text
-   https://github.com/valyrix-io/valyrix-ios-framework.git
+   https://valyrix.io/valyrix-ios.git
    ```
 4. Under **Dependency Rule**, select **Up to Next Major Version** starting at `1.1.0`.
 5. Click **Add Package** and link `Valyrix` to your application target.
@@ -40,7 +40,7 @@ If integrating into a Swift package or modular framework, add `Valyrix` to your 
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/valyrix-io/valyrix-ios-framework.git", from: "1.1.0")
+    .package(url: "https://valyrix.io/valyrix-ios.git", from: "1.1.0")
 ]
 ```
 
@@ -50,7 +50,7 @@ And add it to your target:
 .target(
     name: "MyApp",
     dependencies: [
-        .product(name: "Valyrix", package: "valyrix-ios-framework")
+        .product(name: "Valyrix", package: "valyrix-ios")
     ]
 )
 ```
