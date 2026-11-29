@@ -7,7 +7,7 @@
 [![SPM Compatible](https://img.shields.io/badge/SPM-compatible-F7931A.svg?style=flat-square)](https://swift.org/package-manager/)
 [![iOS 14.0+](https://img.shields.io/badge/iOS-14.0%2B-0F172A.svg?style=flat-square)](https://developer.apple.com/ios/)
 [![Swift 5.9+](https://img.shields.io/badge/Swift-5.9%2B-F05138.svg?style=flat-square)](https://swift.org)
-[![Release](https://img.shields.io/badge/Release-v1.1.0-22C55E.svg?style=flat-square)](https://docs.valyrix.io/sdks/ios)
+[![Release](https://img.shields.io/badge/Release-v1.2.0-22C55E.svg?style=flat-square)](https://docs.valyrix.io/sdks/ios)
 
 <br/>
 
@@ -30,7 +30,7 @@ Valyrix is an ultra high-performance, real-time product analytics, crash reporti
    ```text
    https://valyrix.io/valyrix-ios.git
    ```
-4. Under **Dependency Rule**, select **Up to Next Major Version** starting at `1.1.0`.
+4. Under **Dependency Rule**, select **Up to Next Major Version** starting at `1.2.0`.
 5. Click **Add Package** and link `Valyrix` to your application target.
 
 ---
@@ -40,7 +40,7 @@ If integrating into a Swift package or modular framework, add `Valyrix` to your 
 
 ```swift
 dependencies: [
-    .package(url: "https://valyrix.io/valyrix-ios.git", from: "1.1.0")
+    .package(url: "https://valyrix.io/valyrix-ios.git", from: "1.2.0")
 ]
 ```
 
@@ -69,19 +69,31 @@ import Valyrix
 @main
 struct MyApp: App {
     init() {
-        let config = ValyrixConfig(
-            writeKey: "SDK-your-project-id-write-key",
-            serverUrl: "https://api.valyrix.io",
-            flushIntervalSeconds: 30,
-            trackLifecycleEvents: true,
-            trackScreenViews: true,
-            enableCrashReporting: true,
-            enableFeatureFlags: true
-        )
-        Valyrix.initialize(config: config)
+        // Production cloud endpoint (https://api.valyrix.io) is used automatically
+        Valyrix.initialize(writeKey: "SDK-your-project-id-write-key")
     }
 
     var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
+```
+
+Or with custom configuration:
+
+```swift
+let config = ValyrixConfig(
+    writeKey: "SDK-your-project-id-write-key",
+    flushIntervalSeconds: 30,
+    trackLifecycleEvents: true,
+    trackScreenViews: true,
+    enableCrashReporting: true,
+    enableFeatureFlags: true
+)
+Valyrix.initialize(config: config)
+```
         WindowGroup {
             ContentView()
         }
