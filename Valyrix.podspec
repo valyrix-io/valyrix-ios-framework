@@ -7,6 +7,6 @@ Pod::Spec.new do |s|
   s.author              = { "Valyrix" => "dev@valyrix.io" }
   s.platform            = :ios, "14.0"
   s.swift_version       = "5.9"
-  s.source              = { :http => "https://valyrix.io/sdk/ios/releases/download/1.2.0/Valyrix.xcframework.zip", :sha256 => "6f7b00ee7c3955dbf8b6122919dda933c8a27f44cfcb8acf24fa00e75951c728" }
+  s.source              = { :http => "https://valyrix.io/sdk/ios/releases/download/1.2.0/Valyrix.xcframework.zip", :sha256 => "14e2acff17e8766b09c64fc8431e2c1fb43604d3c88cbc0419d41c3fddee11d4" }
   s.vendored_frameworks = "Valyrix.xcframework"
 end

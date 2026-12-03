@@ -16,7 +16,7 @@ let package = Package(
         .binaryTarget(
             name: "Valyrix",
             url: "https://valyrix.io/sdk/ios/releases/download/1.2.0/Valyrix.xcframework.zip",
-            checksum: "6f7b00ee7c3955dbf8b6122919dda933c8a27f44cfcb8acf24fa00e75951c728"
+            checksum: "14e2acff17e8766b09c64fc8431e2c1fb43604d3c88cbc0419d41c3fddee11d4"
         ),
     ]
 )
